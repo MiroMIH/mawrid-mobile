@@ -225,6 +225,7 @@ class _ResponseSectionState extends ConsumerState<_ResponseSection> {
           ),
         );
         ref.invalidate(demandeDetailProvider(widget.demandeId));
+        ref.read(feedProvider.notifier).refresh();
         setState(() => _editing = false);
       }
     });

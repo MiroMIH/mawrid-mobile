@@ -130,35 +130,6 @@ class ProfileScreen extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // ── Stats row ──
-                  subscribedAsync.when(
-                    loading: () => const SizedBox.shrink(),
-                    error: (_, __) => const SizedBox.shrink(),
-                    data: (ids) => Row(
-                      children: [
-                        _StatBox(
-                          label: 'Catégories',
-                          value: ids.length.toString(),
-                          icon: Icons.category_outlined,
-                          color: AppColors.amber,
-                        ),
-                        const SizedBox(width: 10),
-                        _StatBox(
-                          label: 'Statut',
-                          value: 'Actif',
-                          icon: Icons.circle,
-                          color: AppColors.success,
-                        ),
-                        const SizedBox(width: 10),
-                        _StatBox(
-                          label: 'Rôle',
-                          value: 'Vendeur',
-                          icon: Icons.storefront_outlined,
-                          color: context.textSub,
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 14),
 
                   // ── Categories card ──
                   _ThemedCard(
@@ -286,8 +257,8 @@ class ProfileScreen extends ConsumerWidget {
                             if (snap.data == null) return const SizedBox.shrink();
                             return Column(
                               children: [
-                                _InfoRow(label: 'Identifiant', value: '#${snap.data![0] ?? '—'}'),
-                                Container(height: 0.5, color: context.dividerColor, margin: const EdgeInsets.symmetric(vertical: 10)),
+/*                                 _InfoRow(label: 'Identifiant', value: '#${snap.data![0] ?? '—'}'),
+                                Container(height: 0.5, color: context.dividerColor, margin: const EdgeInsets.symmetric(vertical: 10)), */
                                 _InfoRow(
                                   label: 'Type de compte',
                                   value: (snap.data![1]?.contains('SUPPLIER') ?? false) ? 'Fournisseur' : snap.data![1] ?? '—',
@@ -307,11 +278,11 @@ class ProfileScreen extends ConsumerWidget {
                   _ThemedCard(
                     child: Column(
                       children: [
-                        _ActionTile(
+/*                         _ActionTile(
                           icon: Icons.category_outlined,
                           label: 'Gérer mes abonnements',
                           onTap: () => context.push('/categories'),
-                        ),
+                        ), */
                         Container(
                           height: 0.5,
                           color: context.dividerColor,
